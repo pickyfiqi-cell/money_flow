@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\TransactionModel;
 use Illuminate\Support\Facades\Auth;
-
+ 
 class HomeController extends Controller
 {
     public function dashboard()
