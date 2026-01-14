@@ -1,16 +1,4 @@
-<!doctype html>
-<html lang="en">
-
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-    <title>Register | MoneyFlow</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
+<div>
     <style>
         :root {
             --primary: #6366f1;
@@ -41,14 +29,14 @@
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
             overflow: hidden;
             width: 100%;
-            max-width: 450px;
+            max-width: 420px;
             animation: fadeInUp 0.6s ease;
         }
 
         .register-header {
             background: linear-gradient(135deg, var(--primary), var(--primary-dark));
             color: white;
-            padding: 2rem;
+            padding: 1.75rem 1.5rem;
             text-align: center;
         }
 
@@ -63,13 +51,13 @@
         }
 
         .register-body {
-            padding: 2rem;
+            padding: 1.75rem 1.5rem;
             background-color: white;
         }
 
         .form-control {
             border-radius: 8px;
-            padding: 0.75rem 1rem;
+            padding: 0.65rem 1rem;
             border: 1px solid #e2e8f0;
             transition: all 0.3s ease;
         }
@@ -88,7 +76,7 @@
             background: linear-gradient(135deg, var(--primary), var(--primary-dark));
             border: none;
             border-radius: 8px;
-            padding: 0.75rem;
+            padding: 0.7rem;
             font-weight: 600;
             letter-spacing: 0.5px;
             transition: all 0.3s ease;
@@ -100,7 +88,7 @@
         }
 
         .register-footer {
-            padding: 1.5rem;
+            padding: 1.25rem;
             background-color: #f8fafc;
             text-align: center;
             border-top: 1px solid rgba(0, 0, 0, 0.05);
@@ -168,41 +156,6 @@
             color: var(--success);
         }
 
-        .divider {
-            display: flex;
-            align-items: center;
-            margin: 1.5rem 0;
-            color: var(--gray);
-            font-size: 0.8rem;
-        }
-
-        .divider::before,
-        .divider::after {
-            content: "";
-            flex: 1;
-            border-bottom: 1px solid #e2e8f0;
-        }
-
-        .divider::before {
-            margin-right: 1rem;
-        }
-
-        .divider::after {
-            margin-left: 1rem;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
         .terms-check {
             display: flex;
             align-items: flex-start;
@@ -227,10 +180,20 @@
         .terms-text a:hover {
             text-decoration: underline;
         }
-    </style>
-</head>
 
-<body>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+
     <div class="container d-flex align-items-center justify-content-center vh-100 px-3">
         <div class="register-card">
             <div class="register-header">
@@ -242,42 +205,44 @@
             </div>
 
             <div class="register-body">
-                @if ($errors->any())
-                <div class="alert alert-danger">
-                    <ul class="mb-0">
-                        @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
+                @if (session()->has('success'))
+                    <div class="alert alert-success">
+                        {{ session('success') }}
+                    </div>
                 @endif
-                <form action="{{ url('actionRegister') }}" method="POST">
-                    @csrf
+
+                <form wire:submit="register">
                     <div class="mb-3">
                         <label for="name" class="form-label">Full Name</label>
                         <div class="input-group">
                             <span class="input-group-text"><i class="bi bi-person"></i></span>
-                            <input type="text" class="form-control input-with-icon" id="name" name="name"
-                                placeholder="John Doe" value="{{ old('name') }}" required />
+                            <input type="text" class="form-control input-with-icon @error('name') is-invalid @enderror" 
+                                   id="name" wire:model="name" placeholder="John Doe" />
                         </div>
+                        @error('name') <div class="text-danger small mt-1">{{ $message }}</div> @enderror
                     </div>
 
                     <div class="mb-3">
                         <label for="email" class="form-label">Email Address</label>
                         <div class="input-group">
                             <span class="input-group-text"><i class="bi bi-envelope"></i></span>
-                            <input type="email" class="form-control input-with-icon" id="email" name="email"
-                                placeholder="your@email.com" value="{{ old('email') }}" required />
+                            <input type="email" class="form-control input-with-icon @error('email') is-invalid @enderror" 
+                                   id="email" wire:model="email" placeholder="your@email.com" />
                         </div>
+                        @error('email') <div class="text-danger small mt-1">{{ $message }}</div> @enderror
                     </div>
 
                     <div class="mb-3">
                         <label for="password" class="form-label">Password</label>
                         <div class="input-group">
                             <span class="input-group-text"><i class="bi bi-lock"></i></span>
-                            <input type="password" class="form-control input-with-icon" id="password" name="password"
-                                placeholder="Create a password" required />
+                            <input type="password" class="form-control input-with-icon @error('password') is-invalid @enderror" 
+                                   id="password" wire:model="password" placeholder="Create a password" />
+                            <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                <i class="bi bi-eye" id="eyeIcon"></i>
+                            </button>
                         </div>
+                        @error('password') <div class="text-danger small mt-1">{{ $message }}</div> @enderror
                         <div class="password-strength">
                             <div class="password-strength-bar" id="passwordStrengthBar"></div>
                         </div>
@@ -305,21 +270,33 @@
                         <label for="confirmPassword" class="form-label">Confirm Password</label>
                         <div class="input-group">
                             <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
-                            <input type="password" class="form-control input-with-icon" id="confirmPassword"
-                                name="password_confirmation" placeholder="Confirm your password" required />
+                            <input type="password" class="form-control input-with-icon @error('password_confirmation') is-invalid @enderror" 
+                                   id="confirmPassword" wire:model="password_confirmation" placeholder="Confirm your password" />
+                            <button class="btn btn-outline-secondary" type="button" id="toggleConfirmPassword">
+                                <i class="bi bi-eye" id="eyeIconConfirm"></i>
+                            </button>
                         </div>
+                        @error('password_confirmation') <div class="text-danger small mt-1">{{ $message }}</div> @enderror
                         <div id="passwordMatch" class="mt-1" style="font-size: 0.75rem;"></div>
                     </div>
 
                     <div class="terms-check">
-                        <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                        <input class="form-check-input @error('agreeTerms') is-invalid @enderror" 
+                               type="checkbox" id="agreeTerms" wire:model="agreeTerms">
                         <label class="terms-text" for="agreeTerms">
                             I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
                         </label>
                     </div>
+                    @error('agreeTerms') <div class="text-danger small mb-2">{{ $message }}</div> @enderror
 
-                    <button type="submit" class="btn btn-register w-100 mb-3">
-                        <i class="bi bi-person-plus me-2"></i> Create Account
+                    <button type="submit" class="btn btn-register w-100 mb-3" wire:loading.attr="disabled">
+                        <span wire:loading.remove>
+                            <i class="bi bi-person-plus me-2"></i> Create Account
+                        </span>
+                        <span wire:loading>
+                            <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                            Creating...
+                        </span>
                     </button>
                 </form>
             </div>
@@ -330,9 +307,48 @@
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.min.js"></script>
     <script>
+        // Toggle password visibility
+        document.addEventListener('DOMContentLoaded', function() {
+            const togglePassword = document.getElementById('togglePassword');
+            const password = document.getElementById('password');
+            const eyeIcon = document.getElementById('eyeIcon');
+
+            const toggleConfirmPassword = document.getElementById('toggleConfirmPassword');
+            const confirmPassword = document.getElementById('confirmPassword');
+            const eyeIconConfirm = document.getElementById('eyeIconConfirm');
+
+            if (togglePassword) {
+                togglePassword.addEventListener('click', function() {
+                    const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+                    password.setAttribute('type', type);
+                    
+                    if (type === 'password') {
+                        eyeIcon.classList.remove('bi-eye-slash');
+                        eyeIcon.classList.add('bi-eye');
+                    } else {
+                        eyeIcon.classList.remove('bi-eye');
+                        eyeIcon.classList.add('bi-eye-slash');
+                    }
+                });
+            }
+
+            if (toggleConfirmPassword) {
+                toggleConfirmPassword.addEventListener('click', function() {
+                    const type = confirmPassword.getAttribute('type') === 'password' ? 'text' : 'password';
+                    confirmPassword.setAttribute('type', type);
+                    
+                    if (type === 'password') {
+                        eyeIconConfirm.classList.remove('bi-eye-slash');
+                        eyeIconConfirm.classList.add('bi-eye');
+                    } else {
+                        eyeIconConfirm.classList.remove('bi-eye');
+                        eyeIconConfirm.classList.add('bi-eye-slash');
+                    }
+                });
+            }
+        });
+
         // Password strength indicator
         const passwordInput = document.getElementById('password');
         const passwordStrengthBar = document.getElementById('passwordStrengthBar');
@@ -343,7 +359,6 @@
             const password = this.value;
             let strength = 0;
 
-            // Check length
             if (password.length >= 8) {
                 strength += 25;
                 document.getElementById('reqLength').classList.add('valid');
@@ -353,7 +368,6 @@
                 document.getElementById('reqLength').querySelector('i').className = 'bi bi-circle';
             }
 
-            // Check uppercase letters
             if (/[A-Z]/.test(password)) {
                 strength += 25;
                 document.getElementById('reqUpper').classList.add('valid');
@@ -363,7 +377,6 @@
                 document.getElementById('reqUpper').querySelector('i').className = 'bi bi-circle';
             }
 
-            // Check numbers
             if (/[0-9]/.test(password)) {
                 strength += 25;
                 document.getElementById('reqNumber').classList.add('valid');
@@ -373,7 +386,6 @@
                 document.getElementById('reqNumber').querySelector('i').className = 'bi bi-circle';
             }
 
-            // Check special characters
             if (/[^A-Za-z0-9]/.test(password)) {
                 strength += 25;
                 document.getElementById('reqSpecial').classList.add('valid');
@@ -383,10 +395,8 @@
                 document.getElementById('reqSpecial').querySelector('i').className = 'bi bi-circle';
             }
 
-            // Update strength bar
             passwordStrengthBar.style.width = strength + '%';
 
-            // Update color based on strength
             if (strength < 50) {
                 passwordStrengthBar.style.backgroundColor = 'var(--danger)';
             } else if (strength < 75) {
@@ -395,13 +405,11 @@
                 passwordStrengthBar.style.backgroundColor = 'var(--success)';
             }
 
-            // Check password match if confirm password has value
             if (confirmPasswordInput.value) {
                 checkPasswordMatch();
             }
         });
 
-        // Password match checker
         confirmPasswordInput.addEventListener('input', checkPasswordMatch);
 
         function checkPasswordMatch() {
@@ -415,18 +423,5 @@
                 passwordMatch.innerHTML = '';
             }
         }
-
-        // Simple animation for form elements
-        document.addEventListener('DOMContentLoaded', function () {
-            const formElements = document.querySelectorAll('.form-control, .btn-register, .btn-outline-secondary');
-            formElements.forEach((el, index) => {
-                setTimeout(() => {
-                    el.style.opacity = '1';
-                    el.style.transform = 'translateY(0)';
-                }, index * 100);
-            });
-        });
     </script>
-</body>
-
-</html>
+</div>

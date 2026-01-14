@@ -1,16 +1,4 @@
-<!doctype html>
-<html lang="en">
-
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-    <title>Login | MoneyFlow</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
+<div>
     <style>
         :root {
             --primary: #6366f1;
@@ -144,70 +132,6 @@
             text-decoration: underline;
         }
 
-        .divider {
-            display: flex;
-            align-items: center;
-            margin: 1.5rem 0;
-            color: var(--gray);
-            font-size: 0.8rem;
-        }
-
-        .divider::before,
-        .divider::after {
-            content: "";
-            flex: 1;
-            border-bottom: 1px solid #e2e8f0;
-        }
-
-        .divider::before {
-            margin-right: 1rem;
-        }
-
-        .divider::after {
-            margin-left: 1rem;
-        }
-
-        .social-login {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .social-btn {
-            flex: 1;
-            border-radius: 8px;
-            padding: 0.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
-
-        .social-btn i {
-            margin-right: 0.5rem;
-        }
-
-        .social-btn.google {
-            background-color: #f8fafc;
-            color: #64748b;
-            border: 1px solid #e2e8f0;
-        }
-
-        .social-btn.google:hover {
-            background-color: #f1f5f9;
-        }
-
-        .social-btn.apple {
-            background-color: var(--dark);
-            color: white;
-            border: 1px solid var(--dark);
-        }
-
-        .social-btn.apple:hover {
-            background-color: #1e293b;
-        }
-
         @keyframes fadeInUp {
             from {
                 opacity: 0;
@@ -220,9 +144,7 @@
             }
         }
     </style>
-</head>
 
-<body>
     <div class="container d-flex align-items-center justify-content-center vh-100 px-3">
         <div class="login-card">
             <div class="login-header">
@@ -234,70 +156,77 @@
             </div>
 
             <div class="login-body">
-                @if ($errors->any())
-                <div class="alert alert-danger">
-                    <ul class="mb-0">
-                        @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-                @endif
-
-                <form action="{{url('actionLogin')}}" method="POST">
-                    @csrf
+                <form wire:submit="login">
                     <div class="mb-3">
                         <label for="email" class="form-label">Email Address</label>
                         <div class="input-group">
                             <span class="input-group-text"><i class="bi bi-envelope"></i></span>
-                            <input type="email" class="form-control input-with-icon" id="email" name="email"
-                                placeholder="your@email.com" required />
+                            <input type="email" class="form-control input-with-icon @error('email') is-invalid @enderror" 
+                                   id="email" wire:model="email" placeholder="your@email.com" />
                         </div>
+                        @error('email') <div class="text-danger small mt-1">{{ $message }}</div> @enderror
                     </div>
 
                     <div class="mb-3">
                         <label for="password" class="form-label">Password</label>
                         <div class="input-group">
                             <span class="input-group-text"><i class="bi bi-lock"></i></span>
-                            <input type="password" class="form-control input-with-icon" id="password" name="password"
-                                placeholder="Enter your password" required />
+                            <input type="password" class="form-control input-with-icon @error('password') is-invalid @enderror" 
+                                   id="password" wire:model="password" placeholder="Enter your password" />
+                            <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                <i class="bi bi-eye" id="eyeIcon"></i>
+                            </button>
                         </div>
+                        @error('password') <div class="text-danger small mt-1">{{ $message }}</div> @enderror
                     </div>
 
                     <div class="mb-3 remember-me">
                         <div class="form-check">
-                            <input class="form-check-input" type="checkbox" id="rememberMe">
+                            <input class="form-check-input" type="checkbox" id="rememberMe" wire:model="remember">
                             <label class="form-check-label" for="rememberMe">Remember me</label>
                         </div>
                         <a href="#" class="forgot-password">Forgot password?</a>
                     </div>
 
-                    <button type="submit" class="btn btn-login w-100 mb-3">
-                        <i class="bi bi-box-arrow-in-right me-2"></i> Login
+                    <button type="submit" class="btn btn-login w-100 mb-3" wire:loading.attr="disabled">
+                        <span wire:loading.remove>
+                            <i class="bi bi-box-arrow-in-right me-2"></i> Login
+                        </span>
+                        <span wire:loading>
+                            <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                            Logging in...
+                        </span>
                     </button>
                 </form>
             </div>
 
             <div class="login-footer">
-                <p class="mb-0">Don't have an account? <a href="{{url('register')}}">Sign up</a></p>
+                <p class="mb-0">Don't have an account? <a href="{{ route('register') }}">Sign up</a></p>
             </div>
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.min.js"></script>
     <script>
-        // Simple animation for form elements
-        document.addEventListener('DOMContentLoaded', function () {
-            const formElements = document.querySelectorAll('.form-control, .btn-login, .social-btn');
-            formElements.forEach((el, index) => {
-                setTimeout(() => {
-                    el.style.opacity = '1';
-                    el.style.transform = 'translateY(0)';
-                }, index * 100);
-            });
+        // Toggle password visibility
+        document.addEventListener('DOMContentLoaded', function() {
+            const togglePassword = document.getElementById('togglePassword');
+            const password = document.getElementById('password');
+            const eyeIcon = document.getElementById('eyeIcon');
+
+            if (togglePassword) {
+                togglePassword.addEventListener('click', function() {
+                    const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+                    password.setAttribute('type', type);
+                    
+                    if (type === 'password') {
+                        eyeIcon.classList.remove('bi-eye-slash');
+                        eyeIcon.classList.add('bi-eye');
+                    } else {
+                        eyeIcon.classList.remove('bi-eye');
+                        eyeIcon.classList.add('bi-eye-slash');
+                    }
+                });
+            }
         });
     </script>
-</body>
-
-</html>
+</div>

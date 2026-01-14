@@ -3,8 +3,8 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -13,11 +13,34 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        // Create demo users
+        $user1 = User::create([
+            'name' => 'Admin User',
+            'email' => 'admin@moneyflow.com',
+            'password' => Hash::make('password123'),
         ]);
+
+        $user2 = User::create([
+            'name' => 'John Doe',
+            'email' => 'john@example.com',
+            'password' => Hash::make('password123'),
+        ]);
+
+        $user3 = User::create([
+            'name' => 'Jane Smith',
+            'email' => 'jane@example.com',
+            'password' => Hash::make('password123'),
+        ]);
+
+        // Seed transactions for each user
+        $this->call([
+            TransactionSeeder::class,
+        ]);
+
+        $this->command->info('✅ Database seeded successfully!');
+        $this->command->info('📧 Login credentials:');
+        $this->command->info('   Email: admin@moneyflow.com | Password: password123');
+        $this->command->info('   Email: john@example.com | Password: password123');
+        $this->command->info('   Email: jane@example.com | Password: password123');
     }
 }
